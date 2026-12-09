@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Latihan Soal: Pola Lantai dan Level Gerak Tari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- ==================== 1. HALAMAN COVER PAGE ==================== -->
+    <header class="cover-card" id="coverPage">
+        <div class="cover-image-wrapper">
+            <img src="cover.jpg" alt="Cover Modul Pola Lantai dan Level Gerak Tari"
+                 onerror="this.style.display='none'; document.getElementById('coverFallback').style.display='block';">
+
+            <div class="cover-fallback" id="coverFallback" style="display:none;">
+                <span class="icon-dance">💃🕺</span>
+                <strong>MODUL INTERAKTIF SENI TARI</strong>
+            </div>
+        </div>
+
+        <div class="cover-body">
+            <span class="badge-topic">SENI BUDAYA • SENI TARI</span>
+            <h1>Pola Lantai dan Level Gerak Tari</h1>
+            <p>Kerjakan 10 soal pilihan ganda berikut dengan teliti. Setelah selesai menekan tombol <strong>Selesai &amp; Lihat Nilai</strong>, nilai dan koreksi jawaban benar/salah akan langsung ditampilkan.</p>
+
+            <div class="info-chips">
+                <div class="chip">📝 10 Soal Pilihan Ganda</div>
+                <div class="chip">⏱️ Waktu: 60 Menit</div>
+                <div class="chip">🎯 Skor Maksimal: 100</div>
+            </div>
+
+            <input type="text" id="studentName" class="input-nama" placeholder="Masukkan Nama Lengkapmu (Opsional)">
+
+            <button type="button" class="btn-start" onclick="startQuiz()">
+                Mulai Mengerjakan Soal ▶
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HALAMAN KUIS & KOREKSI ==================== -->
+    <div class="quiz-wrapper" id="quizWrapper">
+        <!-- Bilah Status & Timer -->
+        <div class="status-bar">
+            <div class="stat-group">
+                <div class="stat-pill timer-pill" id="timerPill">⏱️ Sisa Waktu: <span id="timerDisplay">60:00</span></div>
+                <div class="stat-pill">Terjawab: <span id="answeredCount">0</span> / 10</div>
+            </div>
+            <div class="stat-group">
+                <span id="displayStudentName" class="student-label"></span>
+            </div>
+        </div>
+
+        <!-- Kartu Hasil Akhir & Nilai (Muncul setelah selesai) -->
+        <section class="result-card" id="resultCard">
+            <div class="score-circle">
+                <span class="big-score" id="finalScore">0</span>
+                <small>NILAI AKHIR</small>
+            </div>
+            <h2 id="resultTitle" class="result-title">Hasil Evaluasi Belajar</h2>
+            <p id="resultSubtitle" class="result-subtitle"></p>
+
+            <div class="summary-stats">
+                <div class="summary-box ok">✅ Benar: <span id="totalCorrect">0</span></div>
+                <div class="summary-box no">❌ Salah: <span id="totalWrong">0</span></div>
+            </div>
+
+            <p class="result-hint">
+                Gulir ke bawah untuk melihat rincian koreksi jawaban benar dan salah pada setiap nomor.
+            </p>
+            <button type="button" class="btn-start" onclick="resetQuiz()">🔄 Ulangi Latihan Soal</button>
+        </section>
+
+        <!-- Daftar Pertanyaan -->
+        <main id="questionsContainer"></main>
+
+        <!-- Tombol Selesai -->
+        <div class="submit-area" id="submitArea">
+            <button type="button" class="btn-start" onclick="finishQuiz(false)">
+                ✅ Selesai &amp; Lihat Nilai
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
